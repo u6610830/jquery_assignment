@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Management Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <h2 class="mb-4">User List</h2>
+
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="d-flex fw-bold border-bottom pb-1 mb-2">
+        <div class="me-3" style="width: 150px;">Username</div>
+        <div class="me-3" style="width: 200px;">Fullname</div>
+        <div style="width: 250px;">Email</div>
+      </div>
+      <div id="userList">
+
+    </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newUserModal">New User</button>
+</div>
+
+<div class="modal fade" id="newUserModal" tabindex="-1" aria-labelledby="newUserModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="newUserModalLabel">Add New User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="newUserForm">
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" class="form-control" id="username" required>
+          </div>
+          <div class="mb-3">
+            <label for="fullname" class="form-label">Fullname</label>
+            <input type="text" class="form-control" id="fullname" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required>
+          </div>
+          <button type="submit" class="btn btn-success">Add User</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+$(document).ready(function() {
+  const users = [];
+
+  function renderUsers() {
+    const userList = $('#userList');
+    userList.empty();
+    users.forEach(user => {
+      userList.append(`
+        <div class="d-flex mb-1">
+          <div class="me-3" style="width: 150px;">${user.username}</div>
+          <div class="me-3" style="width: 200px;">${user.fullname}</div>
+          <div style="width: 250px;">${user.email}</div>
+        </div>
+      `);
+    });
+  }
+
+  $('#newUserForm').submit(function(e) {
+    e.preventDefault();
+    const username = $('#username').val().trim();
+    const fullname = $('#fullname').val().trim();
+    const email = $('#email').val().trim();
+
+    if(username && fullname && email) {
+      users.push({ username, fullname, email });
+      renderUsers();
+      this.reset();
+      const modal = bootstrap.Modal.getInstance(document.getElementById('newUserModal'));
+      modal.hide();
+    }
+  });
+
+  renderUsers();
+});
+</script>
+
+</body>
+</html>
